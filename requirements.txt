@@ -1,0 +1,7 @@
+Flask
+Werkzeug
+reportlab
+qrcode
+Pillow
+APScheduler
+gunicorn

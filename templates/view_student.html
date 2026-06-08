@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Details</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    padding:20px;
+}
+
+.container{
+    max-width:700px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    padding:30px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.header{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.avatar{
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    background:#4f46e5;
+    color:white;
+    font-size:40px;
+    font-weight:bold;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 15px;
+}
+
+.header h2{
+    color:#111827;
+    margin-bottom:5px;
+}
+
+.header p{
+    color:#6b7280;
+}
+
+.info-row{
+    display:flex;
+    justify-content:space-between;
+    padding:15px;
+    border-bottom:1px solid #eee;
+}
+
+.label{
+    font-weight:bold;
+    color:#111827;
+}
+
+.value{
+    color:#374151;
+}
+
+.actions{
+    margin-top:25px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    flex:1;
+    text-align:center;
+    padding:12px;
+    text-decoration:none;
+    border-radius:10px;
+    color:white;
+    font-weight:bold;
+}
+
+.edit-btn{
+    background:#2563eb;
+}
+
+.edit-btn:hover{
+    background:#1d4ed8;
+}
+
+.back-btn{
+    background:#6b7280;
+}
+
+.back-btn:hover{
+    background:#4b5563;
+}
+
+.delete-btn{
+    background:#dc2626;
+}
+
+.delete-btn:hover{
+    background:#b91c1c;
+}
+
+@media(max-width:600px){
+
+    .info-row{
+        flex-direction:column;
+        gap:5px;
+    }
+
+    .actions{
+        flex-direction:column;
+    }
+
+}
+
+/* MOBILE */
+@media(max-width:500px){
+    .container{
+        width:90%;
+    }
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+
+</style>
+</head>
+
+<body>
+{% include 'components/navbar.html' %}
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="header">
+
+            <div class="avatar">
+                {{ student.full_name[0]|upper }}
+            </div>
+
+            <h2>{{ student.full_name }}</h2>
+
+            <p>Student Profile</p>
+
+        </div>
+
+        <div class="info-row">
+            <span class="label">Class</span>
+            <span class="value">{{ student.student_class }}</span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">Grade</span>
+            <span class="value">{{ student.grade }}</span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">Age</span>
+            <span class="value">{{ student.age }}</span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">Username</span>
+            <span class="value">{{ student.username }}</span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">School Code</span>
+            <span class="value">{{ student.school_code }}</span>
+        </div>
+
+        <div class="actions">
+
+            <a href="/edit-student/{{ student.id }}"
+               class="btn edit-btn">
+                Edit Student
+            </a>
+
+            <a href="/delete-student/{{ student.id }}"
+               class="btn delete-btn"
+               onclick="return confirm('Delete this student?')">
+                Delete Student
+            </a>
+
+            <a href="/view-students"
+               class="btn back-btn">
+                Back
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

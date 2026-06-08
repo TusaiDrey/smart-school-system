@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Edit Student</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    padding:20px;
+}
+
+.container{
+    max-width:700px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+h2{
+    color:#111827;
+    margin-bottom:20px;
+    text-align:center;
+}
+
+.form-group{
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:bold;
+    color:#111827;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:10px;
+}
+
+.actions{
+    margin-top:25px;
+    display:flex;
+    gap:10px;
+}
+
+.btn{
+    flex:1;
+    padding:12px;
+    text-align:center;
+    text-decoration:none;
+    border:none;
+    border-radius:10px;
+    color:white;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.save-btn{
+    background:#10b981;
+}
+
+.save-btn:hover{
+    background:#059669;
+}
+
+.cancel-btn{
+    background:#6b7280;
+}
+
+.cancel-btn:hover{
+    background:#4b5563;
+}
+
+@media(max-width:600px){
+
+    .actions{
+        flex-direction:column;
+    }
+
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>Edit Student</h2>
+
+        <form method="POST">
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input
+                    type="text"
+                    name="full_name"
+                    value="{{ student.full_name }}"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Class</label>
+                <input
+                    type="text"
+                    name="student_class"
+                    value="{{ student.student_class }}"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Grade</label>
+                <input
+                    type="text"
+                    name="grade"
+                    value="{{ student.grade }}"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Age</label>
+                <input
+                    type="number"
+                    name="age"
+                    value="{{ student.age }}"
+                    required>
+            </div>
+
+            <div class="actions">
+
+                <button
+                    type="submit"
+                    class="btn save-btn">
+                    Save Changes
+                </button>
+
+                <a
+                    href="/view-student/{{ student.id }}"
+                    class="btn cancel-btn">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

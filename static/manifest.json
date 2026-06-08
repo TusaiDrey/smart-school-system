@@ -1,0 +1,20 @@
+{
+  "name": "Smart School System",
+  "short_name": "SmartSchool",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2d6cdf",
+  "icons": [
+    {
+      "src": "/static/images/default-db.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/static/images/default-db.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

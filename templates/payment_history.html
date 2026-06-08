@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Payment History</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    padding:30px;
+}
+
+.header{
+    margin-bottom:30px;
+}
+
+.header h1{
+    color:#111827;
+    margin-bottom:10px;
+}
+
+.header p{
+    color:#6b7280;
+}
+
+.container{
+    display:grid;
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.row{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+    flex-wrap:wrap;
+}
+
+.label{
+    font-weight:bold;
+    color:#111827;
+}
+
+.value{
+    color:#374151;
+}
+
+.status{
+    padding:6px 12px;
+    border-radius:20px;
+    color:white;
+    font-size:13px;
+    display:inline-block;
+}
+
+.pending{
+    background:orange;
+}
+
+.paid{
+    background:green;
+}
+
+.approved{
+    background:blue;
+}
+
+.expired{
+    background:red;
+}
+
+.download-btn{
+    display:inline-block;
+    margin-top:15px;
+    padding:10px 16px;
+    background:#4f46e5;
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+}
+
+.download-btn:hover{
+    background:#3730a3;
+}
+
+.qr-box{
+    margin-top:15px;
+    text-align:center;
+}
+
+.qr-box img{
+    width:120px;
+}
+
+.empty{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    color:#6b7280;
+}
+
+@media(max-width:768px){
+
+    body{
+        padding:15px;
+    }
+
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+</style>
+</head>
+
+<body>
+     {% include 'components/navbar.html' %}
+
+<div class="header">
+    <h1>Payment History</h1>
+    <p>View all subscription payments for your school</p>
+</div>
+
+<div class="container">
+
+{% if payments %}
+
+    {% for payment in payments %}
+
+    <div class="card">
+
+        <div class="row">
+            <span class="label">Payment Method:</span>
+            <span class="value">{{ payment.method }}</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Subscription Plan:</span>
+            <span class="value">{{ payment.plan }}</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Amount:</span>
+            <span class="value">K{{ payment.amount }}</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Start Date:</span>
+            <span class="value">{{ payment.start_date }}</span>
+        </div>
+
+        <div class="row">
+            <span class="label">End Date:</span>
+            <span class="value">{{ payment.end_date }}</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Status:</span>
+            <span class="status {{ payment.status }}">
+                {{ payment.status }}
+            </span>
+        </div>
+
+        <!-- QR CODE (OPTIONAL PREVIEW) -->
+        {% if payment.qr %}
+        <div class="qr-box">
+            <img src="data:image/png;base64,{{ payment.qr }}">
+        </div>
+        {% endif %}
+
+        <a href="/download-receipt/{{ payment.id }}" class="download-btn">
+            Download Receipt
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <div class="empty">
+        <h3>No payment history found</h3>
+    </div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>

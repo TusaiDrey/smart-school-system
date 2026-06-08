@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart School</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/static/manifest.json">
+</head>
+
+<body>
+
+<!-- SETTINGS ICON -->
+<div class="settings-icon">
+    <a href="/dev-login" title="Settings">⚙</a>
+</div>
+
+<div class="main-container">
+
+    <!-- LEFT SIDE -->
+    <div class="login-panel">
+
+        <div class="logo-section">
+
+            <img
+                src="{{ url_for('static', filename='images/' + school.logo) }}"
+                class="school-logo"
+            >
+
+            <h2>Smart School System</h2>
+
+        </div>
+
+        <h1>Welcome Back!</h1>
+        <p>Sign in to continue to your account</p>
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert-box">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- LOGIN FORM -->
+        <form action="/login" method="POST">
+
+            <label>School Code</label>
+            <input type="text"
+                   name="school_code"
+                   placeholder="Enter school code"
+                   required>
+
+            <label>ID / Username</label>
+            <input type="text"
+                   name="username"
+                   placeholder="Enter username"
+                   required>
+
+            <label>Password</label>
+            <input type="password"
+                   name="password"
+                   placeholder="Enter password"
+                   required>
+
+            <label>Login As</label>
+            <select name="role">
+                <option value="student">Student</option>
+                <option value="teacher">Teacher</option>
+                <option value="admin">Admin</option>
+            </select>
+
+            <button type="submit">Login</button>
+
+            <div style="text-align:center; margin-top:10px;">
+                <a href="/forgot-password"
+                   style="font-size:12px; color:#007bff;">
+                    Forgot Password?
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="image-panel">
+
+        <img
+            src="{{ url_for('static', filename='images/' + school.background_image) }}"
+            class="bg-image"
+        >
+
+        <div class="overlay"></div>
+
+        <div class="school-info">
+            <h1>Smart School System</h1>
+            <p>Excellence Today, Leaders Tomorrow</p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- INSTALL BUTTON -->
+<button id="installBtn"
+style="
+display:none;
+position:fixed;
+bottom:20px;
+right:20px;
+background:#16a34a;
+color:white;
+border:none;
+padding:12px 18px;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+z-index:9999;
+">
+Install App
+</button>
+
+<!-- SERVICE WORKER -->
+<script>
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/static/service-worker.js")
+    .then(() => console.log("Service Worker Registered"))
+    .catch(err => console.log("Service Worker Error:", err));
+}
+</script>
+
+<!-- INSTALL PROMPT LOGIC -->
+<script>
+
+let deferredPrompt;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+
+    e.preventDefault();
+
+    deferredPrompt = e;
+
+    if (!window.matchMedia('(display-mode: standalone)').matches) {
+
+        setTimeout(() => {
+
+            document.getElementById('installBtn').style.display = 'block';
+
+        }, 2000);
+    }
+
+});
+
+document.getElementById('installBtn').addEventListener('click', async () => {
+
+    if (!deferredPrompt) return;
+
+    deferredPrompt.prompt();
+
+    const choiceResult = await deferredPrompt.userChoice;
+
+    if (choiceResult.outcome === 'accepted') {
+
+        document.getElementById('installBtn').style.display = 'none';
+
+    }
+
+    deferredPrompt = null;
+
+});
+
+window.addEventListener('appinstalled', () => {
+
+    document.getElementById('installBtn').style.display = 'none';
+
+    console.log('Smart School App Installed');
+
+});
+
+</script>
+
+<!-- MAIN JS -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

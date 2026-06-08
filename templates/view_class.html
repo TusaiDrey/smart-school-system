@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>View Class</title>
+
+<style>
+body{
+    font-family:Arial;
+    background:#f4f7fb;
+    padding:20px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:20px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.student-box{
+    padding:10px;
+    border:1px solid #ddd;
+    margin-top:10px;
+    border-radius:8px;
+    display:flex;
+    justify-content:space-between;
+}
+
+button{
+    padding:8px 12px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    background:#4f46e5;
+    color:white;
+}
+
+.remove-btn{
+    background:#ef4444;
+}
+
+#results div{
+    padding:10px;
+    border:1px solid #ddd;
+    margin-top:5px;
+    cursor:pointer;
+    border-radius:6px;
+    background:#fafafa;
+}
+
+#results div:hover{
+    background:#eef2ff;
+}
+
+.search-class-students{
+    width:100%;
+    padding:10px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    margin-bottom:15px;
+}
+
+/* ================= MOBILE FIX ================= */
+
+@media(max-width:768px){
+
+    body{
+        padding:15px;
+        padding-bottom:120px;
+    }
+
+    .search-form{
+        flex-direction:column;
+    }
+
+    .search-form input,
+    .search-form button{
+        width:100%;
+    }
+
+    .table-card{
+        display:none;
+    }
+
+    .mobile-cards{
+        display:block;
+    }
+
+    .student-box{
+        flex-direction:column;
+        gap:10px;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+{% include 'components/navbar.html' %}
+
+<div class="container">
+
+```
+<div class="card">
+    <h2>Class: {{ class_data.class_name }}</h2>
+    <p>Manage students, results, and reports</p>
+</div>
+
+<!-- ADD STUDENT SECTION -->
+<div class="card">
+
+    <h3>Add Student to Class</h3>
+
+    <input
+        type="text"
+        id="searchBox"
+        placeholder="Search student name..."
+    >
+
+    <div id="results"></div>
+
+    <form method="POST" action="/add-student-to-class/{{ class_data.id }}">
+
+        <input
+            type="hidden"
+            name="student_id"
+            id="student_id"
+            required
+        >
+
+        <input
+            type="text"
+            name="subject"
+            placeholder="Subject"
+            required
+        >
+
+        <button type="submit">
+            Add Student
+        </button>
+
+    </form>
+
+</div>
+
+<!-- STUDENTS LIST -->
+<div class="card">
+
+    <h3>Class Students</h3>
+
+    <input
+        type="text"
+        id="classStudentSearch"
+        class="search-class-students"
+        placeholder="Search student in this class..."
+    >
+
+    {% if students %}
+
+        {% for s in students %}
+
+            <div class="student-box">
+
+                <div>
+                    <strong>{{ s.full_name }}</strong><br>
+                    Class: {{ s.student_class }}<br>
+                    Grade: {{ s.grade }}<br>
+                    Subject: {{ s.subject }}
+                </div>
+
+                <a
+                    href="/remove-student-from-class/{{ s.id }}"
+                    class="remove-btn"
+                    style="
+                        color:white;
+                        padding:6px 10px;
+                        border-radius:6px;
+                        text-decoration:none;
+                    "
+                >
+                    Remove
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No students in this class yet.</p>
+
+    {% endif %}
+
+</div>
+
+<!-- RESULTS -->
+
+<div class="card">
+    <a href="/results/{{ class_data.id }}">
+        Open Results
+    </a>
+</div>
+
+<!-- REPORTS -->
+
+<div class="card">
+    <h3>📄 Report Upload (Coming Soon)</h3>
+</div>
+```
+
+</div>
+
+<script>
+
+const searchBox = document.getElementById("searchBox");
+const results = document.getElementById("results");
+const studentInput = document.getElementById("student_id");
+
+searchBox.addEventListener("input", async function(){
+
+    const q = this.value;
+
+    if(q.length < 2){
+        results.innerHTML = "";
+        return;
+    }
+
+    try{
+
+        const response =
+            await fetch(`/search-students?q=${encodeURIComponent(q)}`);
+
+        const data = await response.json();
+
+        results.innerHTML = "";
+
+        data.students.forEach(student => {
+
+            const div = document.createElement("div");
+
+            div.innerHTML = `
+                ${student.name} - Grade ${student.grade}${student.class}
+            `;
+
+            div.onclick = function(){
+
+                studentInput.value = student.id;
+                searchBox.value = student.name;
+
+                results.innerHTML = "";
+            };
+
+            results.appendChild(div);
+
+        });
+
+    }catch(error){
+
+        console.log(error);
+
+    }
+
+});
+
+
+// SEARCH STUDENTS INSIDE CLASS
+
+const classSearch =
+    document.getElementById("classStudentSearch");
+
+if(classSearch){
+
+    classSearch.addEventListener("keyup", function(){
+
+        let filter =
+            this.value.toLowerCase();
+
+        let students =
+            document.querySelectorAll(".student-box");
+
+        students.forEach(student => {
+
+            let text =
+                student.innerText.toLowerCase();
+
+            if(text.includes(filter)){
+                student.style.display = "flex";
+            }
+            else{
+                student.style.display = "none";
+            }
+
+        });
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

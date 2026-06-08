@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Teacher</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:500px;
+    background:white;
+    padding:35px;
+    border-radius:18px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+h1{
+    color:#111827;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#6b7280;
+    margin-bottom:25px;
+    font-size:14px;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+    color:#374151;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    border:1px solid #d1d5db;
+    border-radius:12px;
+    font-size:15px;
+    outline:none;
+    transition:0.3s;
+}
+
+input:focus{
+    border-color:#4f46e5;
+    box-shadow:0 0 0 4px rgba(79,70,229,0.1);
+}
+
+.readonly{
+    background:#f3f4f6;
+}
+
+.button-group{
+    display:flex;
+    gap:12px;
+    margin-top:25px;
+}
+
+.save-btn{
+    flex:1;
+    background:#4f46e5;
+    color:white;
+    border:none;
+    padding:14px;
+    border-radius:12px;
+    font-size:15px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.save-btn:hover{
+    background:#3730a3;
+}
+
+.cancel-btn{
+    flex:1;
+    background:#e5e7eb;
+    color:#111827;
+    text-decoration:none;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:12px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.cancel-btn:hover{
+    background:#d1d5db;
+}
+
+@media(max-width:600px){
+
+    .container{
+        padding:25px;
+    }
+
+    .button-group{
+        flex-direction:column;
+    }
+
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Edit Teacher</h1>
+
+    <p class="subtitle">
+        Update teacher details below
+    </p>
+
+    <form method="POST">
+
+        <!-- SCHOOL CODE -->
+        <div class="form-group">
+
+            <label>School Code</label>
+
+            <input type="text"
+                   value="{{ teacher.school_code }}"
+                   class="readonly"
+                   readonly>
+
+        </div>
+
+        <!-- FULL NAME -->
+        <div class="form-group">
+
+            <label>Teacher Full Name</label>
+
+            <input type="text"
+                   name="fullname"
+                   value="{{ teacher.fullname }}"
+                   required>
+
+        </div>
+
+        <!-- USERNAME -->
+        <div class="form-group">
+
+            <label>Teacher Username</label>
+
+            <input type="text"
+                   name="username"
+                   value="{{ teacher.username }}"
+                   required>
+
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="button-group">
+
+            <button type="submit" class="save-btn">
+                Save Changes
+            </button>
+
+            <a href="/teachers/{{ teacher.school_code }}"
+               class="cancel-btn">
+               Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

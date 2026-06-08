@@ -1,0 +1,63 @@
+<style>
+.bottom-nav{
+    width:100%;
+    margin-top:40px;
+    display:flex;
+    justify-content:center;
+    padding:20px 0;
+}
+
+.nav-box{
+    display:flex;
+    gap:10px;
+    background:white;
+    padding:10px 15px;
+    border-radius:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.10);
+}
+
+.nav-btn{
+    padding:10px 14px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:#6b7280;
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+    white-space:nowrap;
+}
+
+.nav-btn:hover{
+    background:#4b5563;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+    .nav-box{
+        width:90%;
+        justify-content:space-between;
+    }
+
+    .nav-btn{
+        flex:1;
+        text-align:center;
+    }
+}
+</style>
+
+<div class="bottom-nav">
+
+    <div class="nav-box">
+
+        <button onclick="history.back()" class="nav-btn">
+            ← Back
+        </button>
+
+     <a href="{{ url_for('home_redirect') }}" class="nav-btn">
+    🏠 Home
+</a>
+
+    </div>
+
+</div>

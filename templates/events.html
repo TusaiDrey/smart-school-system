@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>School Events</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#f4f7fb;
+    padding:20px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+/* FORM CARD */
+.form-card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    margin-bottom:20px;
+}
+
+input, select, textarea{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    margin-bottom:10px;
+    border-radius:10px;
+    border:1px solid #ddd;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#4f46e5;
+    color:white;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#3730a3;
+}
+
+/* EVENT CARD */
+.card{
+    background:white;
+    padding:15px;
+    margin-bottom:15px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.06);
+    position:relative;
+    transition:0.2s;
+}
+
+.card:hover{
+    transform:scale(1.01);
+}
+
+.type{
+    display:inline-block;
+    padding:4px 10px;
+    border-radius:20px;
+    font-size:12px;
+    color:white;
+    margin-top:5px;
+}
+
+/* EVENT COLORS */
+.notification{ background:#3b82f6; }
+.entertainment{ background:#10b981; }
+.roll_call{ background:#f59e0b; }
+.celebration{ background:#ec4899; }
+.school_fees{ background:#dc2626; }
+.meeting{ background:#7c3aed; }
+.sports{ background:#16a34a; }
+.exam{ background:#ea580c; }
+.holiday{ background:#0ea5e9; }
+.academic{ background:#2563eb; }
+.discipline{ background:#b91c1c; }
+.emergency{ background:#991b1b; }
+
+small{
+    color:gray;
+    display:block;
+    margin-top:5px;
+}
+
+/* DELETE BUTTON */
+.delete-btn{
+    position:absolute;
+    top:10px;
+    right:10px;
+    background:#dc2626;
+    color:white;
+    padding:6px 10px;
+    border-radius:8px;
+    font-size:12px;
+    text-decoration:none;
+}
+
+.delete-btn:hover{
+    background:#991b1b;
+}
+
+/* MOBILE */
+@media(max-width:700px){
+    .grid{
+        grid-template-columns:1fr;
+    }
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+</style>
+
+</head>
+
+<body>
+     {% include 'components/navbar.html' %}
+
+<div class="container">
+
+<h2>School Events</h2>
+
+<!-- ADMIN EVENT CREATION FORM -->
+<div class="form-card">
+
+    <h3>Create Event</h3>
+
+    <form method="POST">
+
+        <input type="text" name="title" placeholder="Event Title" required>
+
+        <select name="event_type" required>
+
+            <option value="">Select Event Type</option>
+
+            <option value="notification">Notification</option>
+            <option value="roll_call">Roll Call</option>
+            <option value="celebration">Celebration</option>
+            <option value="school_fees">Change of School Fees</option>
+            <option value="meeting">Meeting</option>
+            <option value="sports">Sports</option>
+            <option value="exam">Exam Announcement</option>
+            <option value="holiday">Holiday Notice</option>
+            <option value="academic">Academic Update</option>
+            <option value="discipline">Discipline Notice</option>
+            <option value="entertainment">Entertainment</option>
+            <option value="emergency">Emergency Notice</option>
+
+        </select>
+
+        <textarea name="message" placeholder="Event message..." required></textarea>
+
+        <button type="submit">Post Event</button>
+
+    </form>
+
+</div>
+
+<!-- EVENTS FEED -->
+{% for e in events %}
+
+<div class="card">
+
+    <!-- DELETE BUTTON -->
+    <a href="/delete-event/{{ e.id }}" class="delete-btn">
+        Delete
+    </a>
+
+    <h3>{{ e.title }}</h3>
+
+    <div class="type {{ e.event_type }}">
+        {{ e.event_type }}
+    </div>
+
+    <p>{{ e.message }}</p>
+
+    <small>{{ e.created_at }}</small>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>

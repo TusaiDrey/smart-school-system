@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+    background:#f4f7fb;
+    padding:20px;
+}
+
+/* CONTAINER */
+.container{
+    max-width:1100px;
+    margin:auto;
+}
+
+/* HEADER */
+.header{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    margin-bottom:20px;
+}
+
+.header h1{
+    font-size:28px;
+    color:#111827;
+}
+
+.header p{
+    color:#6b7280;
+}
+
+/* EVENTS */
+.events-box{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:25px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.events-box h2{
+    margin-bottom:15px;
+    color:#111827;
+}
+
+.event-item{
+    padding:12px 0;
+    border-bottom:1px solid #eee;
+}
+
+.event-item:last-child{
+    border-bottom:none;
+}
+
+.event-item h3{
+    color:#111827;
+    margin-bottom:5px;
+}
+
+.event-item p{
+    color:#6b7280;
+    margin-bottom:5px;
+}
+
+.event-item small{
+    color:gray;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+    gap:15px;
+}
+
+/* CARD */
+.card{
+    background:white;
+    padding:18px;
+    border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.06);
+    transition:0.2s;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+}
+
+.card h3{
+    margin-bottom:10px;
+    color:#111827;
+}
+
+.card p{
+    color:#6b7280;
+    margin-bottom:12px;
+    font-size:14px;
+}
+
+/* BUTTON */
+.card a{
+    display:inline-block;
+    padding:8px 12px;
+    background:#4f46e5;
+    color:white;
+    border-radius:8px;
+    text-decoration:none;
+    font-size:13px;
+}
+
+.card a:hover{
+    background:#3730a3;
+}
+
+/* PROFILE MENU */
+.profile-menu{
+    position:relative;
+    display:flex;
+    justify-content:flex-end;
+    margin-bottom:15px;
+}
+
+.profile-circle{
+    width:40px;
+    height:40px;
+    background:#4f46e5;
+    border-radius:50%;
+    cursor:pointer;
+}
+
+.dropdown{
+    position:absolute;
+    top:50px;
+    right:0;
+    background:white;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    border-radius:10px;
+    width:150px;
+    overflow:hidden;
+}
+
+.dropdown a{
+    display:block;
+    padding:10px;
+    text-decoration:none;
+    color:#111;
+}
+
+.dropdown a:hover{
+    background:#f3f4f6;
+}
+
+.hidden{
+    display:none;
+}
+
+/* RESPONSIVE */
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PROFILE -->
+<div class="profile-menu">
+
+    <div class="profile-circle" onclick="toggleMenu()"></div>
+
+    <div id="dropdown" class="dropdown hidden">
+        <div style="padding:10px; font-weight:bold;">
+            👤 {{ session['role']|capitalize }}
+        </div>
+        <a href="/logout">Logout</a>
+    </div>
+
+</div>
+
+<div class="container">
+
+<!-- HEADER -->
+<div class="header">
+    <h1>Admin Dashboard</h1>
+    <p>Manage your school operations efficiently</p>
+</div>
+
+<!-- EVENTS -->
+<div class="events-box">
+
+    <h2>Latest School Events</h2>
+
+    {% if events %}
+
+        {% for e in events %}
+        <div class="event-item">
+            <h3>{{ e.title }}</h3>
+            <p>{{ e.message }}</p>
+            <small>{{ e.event_type }} • {{ e.created_at }}</small>
+        </div>
+        {% endfor %}
+
+    {% else %}
+        <p>No school events available</p>
+    {% endif %}
+
+</div>
+
+<!-- GRID -->
+<div class="grid">
+
+    <div class="card">
+        <h3>Teachers</h3>
+        <p>Add and manage teachers</p>
+        <a href="/add-teacher/{{ school_code }}">Add Teacher</a>
+    </div>
+    <div class="card">
+        <h3>Payments</h3>
+        <p>View and manage payments</p>
+        <a href="/admin-payments">View Payments</a>
+    </div>
+
+    <div class="card">
+        <h3>Payment History</h3>
+        <p>View subscription history</p>
+        <a href="/payment-history">View History</a>
+    </div>
+
+    <div class="card">
+        <h3>Events</h3>
+        <p>Manage school events</p>
+        <a href="/events">Manage Events</a>
+    </div>
+
+</div>
+
+</div>
+
+<script>
+function toggleMenu(){
+    const menu = document.getElementById("dropdown");
+    menu.classList.toggle("hidden");
+}
+
+document.addEventListener("click", function(e){
+    const menu = document.getElementById("dropdown");
+    const circle = document.querySelector(".profile-circle");
+
+    if(!circle.contains(e.target)){
+        menu.classList.add("hidden");
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Manage Students</title>
+
+<style>
+
+/* ================= GLOBAL APP STYLE ================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    padding:20px;
+    padding-bottom:120px; /* for navbar */
+    overflow-x:hidden;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+/* ================= HEADER ================= */
+
+.header{
+    margin-bottom:20px;
+}
+
+.header h1{
+    color:#111827;
+    margin-bottom:5px;
+}
+
+.header p{
+    color:#6b7280;
+}
+
+/* ================= SEARCH ================= */
+
+.search-card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    margin-bottom:20px;
+}
+
+.search-form{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.search-form input{
+    flex:1;
+    min-width:200px;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:10px;
+}
+
+.search-form button{
+    padding:12px 20px;
+    border:none;
+    border-radius:10px;
+    background:#4f46e5;
+    color:white;
+    cursor:pointer;
+}
+
+.search-form button:hover{
+    background:#3730a3;
+}
+
+/* ================= TABLE (DESKTOP) ================= */
+
+.table-card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:700px;
+}
+
+th{
+    background:#4f46e5;
+    color:white;
+    padding:12px;
+    text-align:left;
+    white-space:nowrap;
+}
+
+td{
+    padding:12px;
+    border-bottom:1px solid #eee;
+    white-space:nowrap;
+}
+
+tr:hover{
+    background:#f9fafb;
+}
+
+/* ================= ACTION BUTTONS ================= */
+
+.action-btn{
+    text-decoration:none;
+    padding:8px 12px;
+    border-radius:8px;
+    color:white;
+    font-size:13px;
+    margin-right:5px;
+    display:inline-block;
+}
+
+.view-btn{ background:#10b981; }
+.edit-btn{ background:#3b82f6; }
+.delete-btn{ background:#ef4444; }
+
+/* ================= MOBILE CARD VIEW ================= */
+
+.mobile-cards{
+    display:none;
+}
+
+.student-card{
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.06);
+}
+
+.student-card h3{
+    margin-bottom:8px;
+    color:#111827;
+}
+
+.student-card p{
+    color:#6b7280;
+    margin-bottom:5px;
+    font-size:14px;
+}
+
+.card-actions{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:10px;
+}
+
+/* ================= NO STUDENTS ================= */
+
+.no-students{
+    text-align:center;
+    color:#6b7280;
+    padding:30px;
+}
+
+/* ================= MOBILE FIX ================= */
+
+@media(max-width:768px){
+
+    body{
+        padding:15px;
+        padding-bottom:120px;
+    }
+
+    .search-form{
+        flex-direction:column;
+    }
+
+    .search-form input,
+    .search-form button{
+        width:100%;
+    }
+
+    /* hide table */
+    .table-card{
+        display:none;
+    }
+
+    /* show cards */
+    .mobile-cards{
+        display:block;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+{% include 'components/navbar.html' %}
+
+<div class="container">
+
+    <div class="header">
+        <h1>Manage Students</h1>
+        <p>View, search, edit and manage students in your classes</p>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="search-card">
+
+        <form method="GET" class="search-form">
+
+            <input type="text" name="search"
+                   placeholder="Search by name, class or grade..."
+                   value="{{ search }}">
+
+            <button type="submit">Search</button>
+
+        </form>
+
+    </div>
+
+    <!-- ================= DESKTOP TABLE ================= -->
+    <div class="table-card">
+
+        {% if students %}
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Full Name</th>
+                    <th>Class</th>
+                    <th>Grade</th>
+                    <th>Age</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+            {% for student in students %}
+
+                <tr>
+
+                    <td>{{ student.full_name }}</td>
+                    <td>{{ student.student_class }}</td>
+                    <td>{{ student.grade }}</td>
+                    <td>{{ student.age }}</td>
+
+                    <td>
+
+                        <a href="/view-student/{{ student.id }}"
+                           class="action-btn view-btn">View</a>
+
+                        <a href="/edit-student/{{ student.id }}"
+                           class="action-btn edit-btn">Edit</a>
+
+                        <a href="/delete-student/{{ student.id }}"
+                           class="action-btn delete-btn"
+                           onclick="return confirm('Delete this student?');">
+                           Delete
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <div class="no-students">
+            <h3>No Students Found</h3>
+            <p>No students match your search or none have been added yet.</p>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- ================= MOBILE CARD VIEW ================= -->
+    <div class="mobile-cards">
+
+        {% for student in students %}
+
+        <div class="student-card">
+
+            <h3>{{ student.full_name }}</h3>
+
+            <p><b>Class:</b> {{ student.student_class }}</p>
+            <p><b>Grade:</b> {{ student.grade }}</p>
+            <p><b>Age:</b> {{ student.age }}</p>
+
+            <div class="card-actions">
+
+                <a href="/view-student/{{ student.id }}"
+                   class="action-btn view-btn">View</a>
+
+                <a href="/edit-student/{{ student.id }}"
+                   class="action-btn edit-btn">Edit</a>
+
+                <a href="/delete-student/{{ student.id }}"
+                   class="action-btn delete-btn"
+                   onclick="return confirm('Delete this student?');">
+                   Delete
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payments</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    padding:30px;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+}
+
+.header{
+    margin-bottom:25px;
+}
+
+.header h1{
+    font-size:30px;
+    color:#111827;
+}
+
+.header p{
+    color:#6b7280;
+}
+
+/* CARD */
+.card{
+    background:white;
+    padding:25px;
+    border-radius:16px;
+    box-shadow:0 5px 18px rgba(0,0,0,0.08);
+    margin-bottom:20px;
+}
+
+/* SECTIONS */
+.section-title{
+    font-size:18px;
+    font-weight:bold;
+    margin-bottom:15px;
+    color:#111827;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+label{
+    font-size:14px;
+    color:#374151;
+    font-weight:bold;
+    margin-bottom:6px;
+    display:block;
+}
+
+input, select{
+    width:100%;
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    outline:none;
+}
+
+input:focus, select:focus{
+    border-color:#4f46e5;
+}
+
+/* PAYMENT BOX */
+.payment-box{
+    background:#eef2ff;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:15px;
+    color:#1e1b4b;
+    font-weight:bold;
+}
+
+/* BUTTON */
+.pay-btn{
+    width:100%;
+    padding:15px;
+    background:#4f46e5;
+    color:white;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.pay-btn:hover{
+    background:#3730a3;
+}
+
+/* MOBILE */
+@media(max-width:700px){
+    .grid{
+        grid-template-columns:1fr;
+    }
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+</style>
+
+</head>
+
+<body>
+    {% include 'components/navbar.html' %}
+
+<div class="container">
+
+    <div class="header">
+        <h1>School Payment Portal</h1>
+        <p>Make your subscription payment</p>
+    </div>
+
+    <!-- RECEIVER DETAILS (FROM DEVELOPER SETTINGS) -->
+    <div class="card">
+
+        <div class="section-title">Pay To</div>
+
+        <div class="payment-box">
+            Airtel: {{ settings.airtel_number if settings else 'Not set' }} <br>
+            MTN: {{ settings.mtn_number if settings else 'Not set' }}
+        </div>
+
+        <div class="payment-box">
+            Bank: {{ settings.bank_name if settings else 'Not set' }} <br>
+            Account: {{ settings.bank_account if settings else 'Not set' }}
+        </div>
+
+    </div>
+
+    <!-- PAYMENT FORM -->
+    <form method="POST">
+
+        <div class="card">
+
+            <div class="section-title">Your Payment Details</div>
+
+            <div class="grid">
+
+                <div>
+                    <label>Phone Number (+260...)</label>
+                    <input type="text" name="phone" placeholder="+26097XXXXXXX">
+                </div>
+
+                <div>
+                    <label>Bank Name (if bank payment)</label>
+                    <input type="text" name="bank_name">
+                </div>
+
+                <div>
+                    <label>Bank Account Number</label>
+                    <input type="text" name="bank_account">
+                </div>
+
+                <div>
+                    <label>Payment Method</label>
+                    <select name="method">
+                        <option value="mobile">Mobile Money</option>
+                        <option value="bank">Bank Transfer</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Subscription Plan</label>
+                    <select name="plan">
+                        <option value="3months">
+                            3 Months - K{{ settings.three_month_price if settings else '150' }}
+                        </option>
+                        <option value="year">
+                            1 Year - K{{ settings.full_year_price if settings else '450' }}
+                        </option>
+                    </select>
+                </div>
+
+            </div>
+
+            <br>
+
+            <button type="submit" class="pay-btn">
+                Pay Now
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>My Results</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#f4f7fb;
+    padding:20px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+/* HEADER */
+.header{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    margin-bottom:20px;
+}
+
+/* CARD STYLE */
+.card{
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.06);
+    margin-bottom:12px;
+}
+
+/* SCORE BADGE */
+.score{
+    font-weight:bold;
+    color:#4f46e5;
+}
+
+/* BACK BUTTON */
+a.back{
+    display:inline-block;
+    margin-bottom:15px;
+    text-decoration:none;
+    background:#111827;
+    color:white;
+    padding:8px 12px;
+    border-radius:8px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<a class="back" href="/student-dashboard">← Back</a>
+
+<div class="header">
+    <h2>My Academic Results</h2>
+    <p>Track your performance</p>
+</div>
+
+{% if results %}
+
+    {% for r in results %}
+
+    <div class="card">
+
+        <h3>{{ r.subject }} - {{ r.test_name }}</h3>
+
+        <p>Score: <span class="score">{{ r.score }}%</span></p>
+
+        <p>Class: {{ r.class_name }}</p>
+
+        <p>{{ r.month }} / {{ r.year }}</p>
+
+        <p>
+            Status:
+            {% if r.approved == 1 %}
+                <span style="color:green;">Approved</span>
+            {% else %}
+                <span style="color:orange;">Pending</span>
+            {% endif %}
+        </p>
+
+    </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <div class="card">
+        <p>No results available yet.</p>
+    </div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>

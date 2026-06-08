@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Edit Result</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background: #f4f7fb;
+    padding: 20px;
+}
+
+.container{
+    max-width: 600px;
+    margin: auto;
+}
+
+.card{
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+h2{
+    margin-bottom: 15px;
+}
+
+input{
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+button{
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #4f46e5;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover{
+    background: #3730a3;
+}
+
+.back{
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #4f46e5;
+    text-decoration: none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <a class="back" href="javascript:history.back()">← Back</a>
+
+    <div class="card">
+
+        <h2>Edit Result</h2>
+
+        <form method="POST">
+
+            <label>Test Name</label>
+            <input type="text" name="test_name" value="{{ result.test_name }}" required>
+
+            <label>Score (%)</label>
+            <input type="number" name="score" value="{{ result.score }}" required>
+
+            <label>Month</label>
+            <input type="text" name="month" value="{{ result.month }}" required>
+
+            <label>Year</label>
+            <input type="number" name="year" value="{{ result.year }}" required>
+
+            <button type="submit">Update Result</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

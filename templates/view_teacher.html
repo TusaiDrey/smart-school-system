@@ -1,0 +1,17 @@
+<h2>Teachers</h2>
+
+<a href="/add-teacher/{{ school_code }}">+ Add Teacher</a>
+
+{% for t in teachers %}
+
+<div style="padding:10px;border:1px solid #ddd;margin:10px;">
+
+    <h3>{{ t.fullname }}</h3>
+    <p>{{ t.username }}</p>
+
+    <a href="/edit-teacher/{{ t.id }}">Edit</a>
+    <a href="/delete-teacher/{{ t.id }}">Delete</a>
+
+</div>
+
+{% endfor %}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit School</title>
+
+    <style>
+        body{
+            font-family:Arial;
+            background:#f4f7fb;
+            padding:40px;
+        }
+
+        .box{
+            background:white;
+            padding:25px;
+            max-width:500px;
+            margin:auto;
+            border-radius:12px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        input, select{
+            width:100%;
+            padding:10px;
+            margin-top:10px;
+            margin-bottom:15px;
+            border:1px solid #ddd;
+            border-radius:8px;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            background:#4f46e5;
+            color:white;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+        }
+
+        img{
+            width:80px;
+            height:80px;
+            border-radius:50%;
+            object-fit:cover;
+            margin-bottom:10px;
+        }
+    html, body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+* {
+    box-sizing: border-box;
+}
+    </style>
+
+</head>
+<body>
+
+<div class="box">
+
+    <h2>Edit School</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label>School Name</label>
+        <input type="text" name="school_name" value="{{ school.school_name }}" required>
+
+        <label>Payment Method</label>
+        <select name="payment_method" required>
+            <option value="Cash" {% if school.payment_method=='Cash' %}selected{% endif %}>Cash</option>
+            <option value="Bank" {% if school.payment_method=='Bank' %}selected{% endif %}>Bank</option>
+            <option value="Mobile Money" {% if school.payment_method=='Mobile Money' %}selected{% endif %}>Mobile Money</option>
+        </select>
+
+        <label>Current Logo</label><br>
+        <img src="{{ url_for('static', filename='images/' + school.logo) }}">
+
+        <label>Change Logo</label>
+        <input type="file" name="logo">
+
+        <button type="submit">Update School</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

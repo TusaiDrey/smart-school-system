@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register Agent</title>
+    <style>
+        body{
+            font-family:Arial;
+            background:#f4f6f9;
+            padding:30px;
+        }
+
+        .box{
+            max-width:500px;
+            margin:auto;
+            background:white;
+            padding:25px;
+            border-radius:12px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin:10px 0;
+            border:1px solid #ccc;
+            border-radius:8px;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            background:#4f46e5;
+            color:white;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#3730a3;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>Register Agent</h2>
+
+    <form method="POST">
+
+        <input type="text" name="username" placeholder="Agent Username" required>
+
+        <input type="password" name="password" placeholder="Password" required>
+
+        <button type="submit">Create Agent</button>
+
+    </form>
+ <div class="back-link">
+        <a href="/dev-dashboard">⬅ Back to Developer Dashboard</a>
+    </div>
+
+</div>
+
+</body>
+</html>

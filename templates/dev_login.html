@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Login</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:
+            linear-gradient(
+                135deg,
+                #4f46e5,
+                #7c3aed
+            );
+            padding:20px;
+        }
+
+        .login-box{
+            width:100%;
+            max-width:400px;
+            background:white;
+            padding:40px;
+            border-radius:20px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.15);
+
+            animation:fadeIn 0.5s ease;
+        }
+
+        .login-box h1{
+            text-align:center;
+            margin-bottom:10px;
+            color:#111827;
+        }
+
+        .login-box p{
+            text-align:center;
+            color:#6b7280;
+            margin-bottom:30px;
+        }
+
+        form{
+            display:flex;
+            flex-direction:column;
+        }
+
+        input{
+            padding:15px;
+            margin-bottom:18px;
+            border-radius:12px;
+            border:1px solid #d1d5db;
+            outline:none;
+            transition:0.3s;
+            font-size:15px;
+        }
+
+        input:focus{
+            border-color:#4f46e5;
+            transform:scale(1.01);
+        }
+
+        button{
+            padding:15px;
+            border:none;
+            border-radius:12px;
+            background:
+            linear-gradient(
+                135deg,
+                #4f46e5,
+                #7c3aed
+            );
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover{
+            transform:translateY(-2px);
+        }
+
+        .error-box{
+            background:#fee2e2;
+            color:#b91c1c;
+            padding:12px;
+            border-radius:10px;
+            margin-bottom:18px;
+            text-align:center;
+        }
+
+        .back-link{
+            text-align:center;
+            margin-top:20px;
+        }
+
+        .back-link a{
+            text-decoration:none;
+            color:#4f46e5;
+            font-size:14px;
+        }
+
+        @keyframes fadeIn{
+            from{
+                opacity:0;
+                transform:translateY(20px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        html, body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+    </style>
+
+</head>
+<body>
+
+<div class="login-box">
+
+    <h1>⚙ Developer Access</h1>
+    <p>Restricted system control panel</p>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for msg in messages %}
+          <div class="error-box">
+              {{ msg }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="username"
+            placeholder="Developer Username"
+            required
+        >
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            required
+        >
+
+        <button type="submit">
+            Login
+        </button>
+
+    </form>
+
+    <div class="back-link">
+        <a href="/">← Back to School Login</a>
+    </div>
+
+</div>
+
+</body>
+</html>

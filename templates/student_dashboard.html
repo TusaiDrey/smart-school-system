@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Student Dashboard</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#f4f7fb;
+    padding:20px;
+}
+
+/* CONTAINER */
+.container{
+    max-width:1100px;
+    margin:auto;
+}
+
+/* HEADER */
+.header{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    margin-bottom:20px;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+    gap:15px;
+    margin-bottom:25px;
+}
+
+/* CARD */
+.card{
+    background:white;
+    padding:18px;
+    border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.06);
+    transition:0.2s;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+}
+
+.card h3{
+    margin:0 0 8px 0;
+    color:#111827;
+}
+
+.card p{
+    color:#6b7280;
+    font-size:14px;
+    margin-bottom:12px;
+}
+
+/* BUTTON */
+.card a{
+    display:inline-block;
+    padding:8px 12px;
+    background:#4f46e5;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    font-size:13px;
+}
+
+.card a:hover{
+    background:#3730a3;
+}
+
+/* EVENTS */
+.event-box{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.event{
+    padding:10px 0;
+    border-bottom:1px solid #eee;
+}
+
+.event:last-child{
+    border-bottom:none;
+}
+
+.event small{
+    color:gray;
+}
+
+/* PROFILE MENU */
+.profile-menu{
+    position:relative;
+    display:flex;
+    justify-content:flex-end;
+    margin-bottom:15px;
+}
+
+.profile-circle{
+    width:40px;
+    height:40px;
+    background:#4f46e5;
+    border-radius:50%;
+    cursor:pointer;
+}
+
+.dropdown{
+    position:absolute;
+    top:50px;
+    right:0;
+    background:white;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    border-radius:10px;
+    width:150px;
+    overflow:hidden;
+}
+
+.dropdown a{
+    display:block;
+    padding:10px;
+    text-decoration:none;
+    color:#111;
+}
+
+.dropdown a:hover{
+    background:#f3f4f6;
+}
+
+.hidden{
+    display:none;
+}
+
+/* RESPONSIVE FIX */
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PROFILE MENU -->
+<div class="profile-menu">
+
+    <div class="profile-circle" onclick="toggleMenu()"></div>
+
+    <div id="dropdown" class="dropdown hidden">
+        <div style="padding:10px; font-weight:bold;">
+            👤 {{ session['role']|capitalize }}
+        </div>
+        <a href="/logout">Logout</a>
+    </div>
+
+</div>
+
+<div class="container">
+
+<!-- HEADER -->
+<div class="header">
+    <h2>Student Dashboard</h2>
+    <p>Welcome to your learning portal</p>
+</div>
+
+<!-- MODULES -->
+<div class="grid">
+
+    <div class="card">
+        <h3>Academic Progress</h3>
+        <p>View your performance and results</p>
+        <a href="/student-results">View Progress</a>
+    </div>
+
+    <div class="card">
+        <h3>Report Cards</h3>
+        <p>Download your official report forms</p>
+        <a href="/report-form">Download Report</a>
+    </div>
+
+</div>
+
+<!-- EVENTS -->
+<div class="event-box">
+
+    <h3>School Events</h3>
+
+    {% if events %}
+
+        {% for e in events %}
+        <div class="event">
+            <h4>{{ e.title }}</h4>
+            <p>{{ e.message }}</p>
+            <small>{{ e.event_type }} • {{ e.created_at }}</small>
+        </div>
+        {% endfor %}
+
+    {% else %}
+        <p>No events yet.</p>
+    {% endif %}
+
+</div>
+
+</div>
+
+<script>
+function toggleMenu(){
+    const menu = document.getElementById("dropdown");
+    menu.classList.toggle("hidden");
+}
+
+document.addEventListener("click", function(e){
+    const menu = document.getElementById("dropdown");
+    const circle = document.querySelector(".profile-circle");
+
+    if(!circle.contains(e.target)){
+        menu.classList.add("hidden");
+    }
+});
+</script>
+
+</body>
+</html>

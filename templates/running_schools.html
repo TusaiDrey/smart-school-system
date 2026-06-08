@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Running Schools</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f4f7fb;
+            padding:30px;
+        }
+
+        .top-bar{
+            margin-bottom:30px;
+        }
+
+        .top-bar h1{
+            font-size:34px;
+            color:#111827;
+            margin-bottom:10px;
+        }
+
+        .top-bar p{
+            color:#6b7280;
+        }
+
+        .schools-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));
+            gap:25px;
+        }
+
+        .school-card{
+            background:white;
+            border-radius:18px;
+            padding:25px;
+            box-shadow:0 5px 18px rgba(0,0,0,0.08);
+            transition:0.3s;
+        }
+
+        .school-card:hover{
+            transform:translateY(-5px);
+        }
+
+        .school-header{
+            display:flex;
+            align-items:center;
+            gap:15px;
+            margin-bottom:20px;
+        }
+
+        .school-logo{
+            width:70px;
+            height:70px;
+            border-radius:50%;
+            object-fit:cover;
+            border:3px solid #e5e7eb;
+        }
+
+        .school-name{
+            font-size:20px;
+            font-weight:bold;
+            color:#111827;
+        }
+
+        .school-code{
+            color:#4f46e5;
+            font-size:14px;
+            margin-top:4px;
+        }
+
+        .details{
+            margin-top:15px;
+        }
+
+        .detail-row{
+            display:flex;
+            justify-content:space-between;
+            padding:12px 0;
+            border-bottom:1px solid #f1f1f1;
+            font-size:14px;
+        }
+
+        .detail-title{
+            color:#6b7280;
+            font-weight:bold;
+        }
+
+        .detail-value{
+            color:#111827;
+        }
+
+        .paid{
+            background:#dcfce7;
+            color:#166534;
+            padding:5px 10px;
+            border-radius:20px;
+            font-size:13px;
+            font-weight:bold;
+        }
+
+        .unpaid{
+            background:#fee2e2;
+            color:#b91c1c;
+            padding:5px 10px;
+            border-radius:20px;
+            font-size:13px;
+            font-weight:bold;
+        }
+
+        .action-buttons{
+            display:flex;
+            gap:10px;
+            margin-top:20px;
+            flex-wrap:wrap;
+        }
+
+        .action-buttons a{
+            text-decoration:none;
+            padding:10px 14px;
+            border-radius:10px;
+            font-size:14px;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        .edit-btn{ background:#dbeafe; color:#1d4ed8; }
+        .pause-btn{ background:#fef3c7; color:#b45309; }
+        .delete-btn{ background:#fee2e2; color:#b91c1c; }
+
+        /* NEW BUTTONS */
+        .approve-btn{
+            background:#dcfce7;
+            color:#166534;
+        }
+
+        .reject-btn{
+            background:#fee2e2;
+            color:#b91c1c;
+        }
+
+        .edit-btn:hover,
+        .pause-btn:hover,
+        .delete-btn:hover,
+        .approve-btn:hover,
+        .reject-btn:hover{
+            transform:translateY(-2px);
+        }
+
+        .empty-box{
+            background:white;
+            padding:40px;
+            border-radius:16px;
+            text-align:center;
+            box-shadow:0 5px 18px rgba(0,0,0,0.08);
+        }
+
+        .empty-box h2{ margin-bottom:10px; color:#111827; }
+        .empty-box p{ color:#6b7280; }
+
+        @media(max-width:700px){
+            body{ padding:20px; }
+            .top-bar h1{ font-size:28px; }
+        }
+
+        /* SaaS FILTER BAR */
+        .filter-bar{
+            background:white;
+            padding:15px;
+            border-radius:12px;
+            margin-bottom:20px;
+            box-shadow:0 3px 10px rgba(0,0,0,0.05);
+            display:flex;
+            gap:10px;
+            flex-wrap:wrap;
+        }
+
+        .filter-bar input,
+        .filter-bar select{
+            padding:8px;
+            border:1px solid #ddd;
+            border-radius:8px;
+        }
+
+        .filter-bar button{
+            padding:8px 15px;
+            border:none;
+            background:#4f46e5;
+            color:white;
+            border-radius:8px;
+            cursor:pointer;
+        }
+
+        html, body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+    </style>
+
+</head>
+<body>
+    {% include 'components/navbar.html' %}
+
+<div class="top-bar">
+    <h1>📊 Running Schools</h1>
+    <p>Schools currently using the Smart School System</p>
+</div>
+
+<form method="GET" class="filter-bar">
+
+    <input type="text"
+           name="search"
+           placeholder="Search school..."
+           value="{{ search }}">
+
+    <select name="status">
+        <option value="">All Status</option>
+        <option value="active" {% if status_filter=='active' %}selected{% endif %}>Active</option>
+        <option value="paused" {% if status_filter=='paused' %}selected{% endif %}>Paused</option>
+    </select>
+
+    <select name="approval_status">
+        <option value="">All Approval</option>
+        <option value="pending" {% if approval_filter=='pending' %}selected{% endif %}>Pending</option>
+        <option value="approved" {% if approval_filter=='approved' %}selected{% endif %}>Approved</option>
+    </select>
+
+    <button type="submit">Filter</button>
+
+</form>
+
+{% if schools %}
+
+<div class="schools-grid">
+
+    {% for school in schools %}
+
+    <div class="school-card">
+
+        <div class="school-header">
+
+            <img src="{{ url_for('static', filename='images/' + school.logo) }}"
+                 class="school-logo">
+
+            <div>
+                <div class="school-name">{{ school.school_name }}</div>
+                <div class="school-code">{{ school.school_code }}</div>
+            </div>
+
+        </div>
+
+        <div class="details">
+
+            <div class="detail-row">
+                <span class="detail-title">Payment Method</span>
+                <span class="detail-value">{{ school.payment_method }}</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-title">Registration Date</span>
+                <span class="detail-value">{{ school.registration_date }}</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-title">Payment Status</span>
+
+                {% if school.payment_status == "PAID" %}
+                    <span class="paid">PAID</span>
+                {% else %}
+                    <span class="unpaid">UNPAID</span>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        <div class="action-buttons">
+
+            <a href="/edit-school/{{ school.id }}" class="edit-btn">Edit</a>
+
+            <a href="/pause-school/{{ school.id }}" class="pause-btn">Pause</a>
+
+            <!-- NEW: APPROVE -->
+            <a href="/approve-school/{{ school.id }}"
+               class="approve-btn">
+               Approve
+            </a>
+
+            <!-- NEW: REJECT -->
+            <a href="/reject-school/{{ school.id }}"
+               class="reject-btn">
+               Reject
+            </a>
+
+            <a href="/delete-school/{{ school.id }}"
+               class="delete-btn"
+               onclick="return confirm('Delete this school?')">
+               Delete
+            </a>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="empty-box">
+    <h2>No Schools Registered</h2>
+    <p>Registered schools will appear here.</p>
+</div>
+
+{% endif %}
+
+</body>
+</html>
